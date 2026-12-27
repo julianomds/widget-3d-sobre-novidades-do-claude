@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Novidades em movimento</title>
+<meta name="claude:search" content="Widget 3D interativo em português com as principais novidades do Claude e do motion design com IA em dezembro de 2026. Oito objetos 3D animados (quebra-cabeça, impressora 3D, celular, câmera de cinema e outros) se montam sobre um palco colorido; a pessoa gira cada um arrastando e navega por uma timeline de duas trilhas. Também serve como: carrossel 3D de notícias, vitrine animada, resumo visual de IA.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+@property --ink{syntax:'<color>';inherits:true;initial-value:#240b05}
+:root{transition:--ink .45s .1s;color-scheme:only light;--bg:#ff6f4d;--ink:#240b05;--pop:cubic-bezier(.2,1.5,.4,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wipe{position:fixed;inset:0;z-index:0}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;cursor:grab;touch-action:pan-y;display:block}
+canvas#gl.drag{cursor:grabbing}
+main{position:relative;z-index:2;min-height:max(100%,560px);display:grid;padding:16px max(16px,3.5vw);gap:4px;pointer-events:none;
+ grid-template:"head" auto "slot" minmax(170px,1fr) "text" auto "line" auto/minmax(0,1fr)}
+main a,main button{pointer-events:auto}
+header{grid-area:head;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+h1{font-size:17px;font-weight:750;margin:0;line-height:1.2}
+header p{flex:none;margin:0;font-size:14px;white-space:nowrap}
+#slot{grid-area:slot;display:grid;place-items:end center}
+#msg{font-size:14px;margin:0}
+#text{grid-area:text;display:grid;align-items:end}
+article{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .18s}
+article.on{visibility:visible;opacity:1}
+h2{font-size:clamp(32px,5.2vw,52px);line-height:1;font-weight:850;font-stretch:112%;letter-spacing:-.025em;margin:0 0 10px;text-wrap:balance}
+h2 .w{display:inline-block;white-space:nowrap}
+h2 .l{display:inline-block}
+.on h2 .l{animation:up .7s var(--pop) backwards;animation-delay:calc(.16s + var(--i)*.022s)}
+.on .body,.on .meta{animation:in .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:.42s}
+.on .meta{animation-delay:.52s}
+@keyframes up{from{transform:translateY(.9em) rotate(14deg) scale(.4,1.5);opacity:0}}
+@keyframes in{from{transform:translateY(18px);opacity:0}}
+.body{margin:0 0 10px;max-width:54ch;text-wrap:pretty}
+.meta{margin:0;font-size:14px;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center}
+.meta b{font-weight:750}
+.meta a{color:inherit;font-weight:650;text-underline-offset:3px;padding-block:12px}
+nav{grid-area:line;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
+.tracks{display:grid;gap:2px 14px;grid-column:1/-1}.tracks p{margin:0;font-size:14px;font-weight:650}
+.track{display:grid;gap:6px;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.clip{position:relative;width:100%;height:44px;border-radius:9px;padding:0 5px;overflow:hidden;font-size:14px;font-weight:650;font-stretch:78%;background:color-mix(in srgb,var(--ink) 13%,transparent);white-space:nowrap}
+.clip i{position:absolute;inset:0;background:color-mix(in srgb,var(--ink) 24%,transparent);transform:scaleX(0);transform-origin:0 0}
+.clip span{position:relative}
+.clip:hover{background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.clip[aria-current=true]{box-shadow:inset 0 0 0 2px var(--ink);font-weight:800}
+.ctl{display:flex;gap:6px}
+.ctl button{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;transition:transform .3s var(--pop)}
+.ctl button:active{transform:scale(.86)}
+.ctl svg{width:18px;height:18px;fill:currentColor}
+.hint{margin:0;font-size:14px;text-align:right}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(min-width:900px){
+ main{padding-block:24px;column-gap:24px;grid-template:"head head" auto "text slot" minmax(0,1fr) "line line" auto/minmax(0,5fr) minmax(0,7fr)}
+ #text{align-items:center}h2{font-size:clamp(40px,4.7vw,66px);margin-bottom:18px}.body{font-size:18px;margin-bottom:16px;max-width:42ch}
+ h1{font-size:19px}
+ nav{grid-template-columns:auto minmax(0,1fr) auto}.tracks{grid-column:2;grid-row:1;grid-template-columns:6.2em minmax(0,1fr);gap:6px 14px;align-items:center}.tracks p{line-height:1.2}.hint{width:9em}.clip{padding:0 14px;text-align:left;font-size:15px;font-stretch:100%}
+}
+@media(prefers-reduced-motion:reduce){*,.on h2 .l,.on .body,.on .meta{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wipe" id="w0"></div><div class="wipe" id="w1"></div>
+<canvas id="gl" aria-label="Objeto 3D animado da novidade atual. Arraste para girar."></canvas>
+<main>
+ <header><h1>Claude e motion design com IA</h1><p>Dezembro de 2026</p></header>
+ <div id="slot"><p id="msg" role="status">Montando a cena 3D…</p></div>
+ <section id="text" aria-label="Novidade atual"></section>
+ <nav aria-label="Timeline das novidades">
+  <div class="ctl">
+   <button id="prev" aria-label="Novidade anterior"><svg viewBox="0 0 18 18"><path d="M3 2h2.5v14H3zM16 2v14L6.500 9z"/></svg></button>
+   <button id="play" aria-label="Pausar"><svg viewBox="0 0 18 18"><path id="pp" d=""/></svg></button>
+   <button id="next" aria-label="Próxima novidade"><svg viewBox="0 0 18 18"><path d="M12.500 2H15v14h-2.500zM2 2v14l9.500-7z"/></svg></button>
+  </div>
+  <p class="hint">Arraste para girar, toque para remontar</p>
+  <div class="tracks">
+   <p>Claude</p><ul class="track" id="t0" aria-label="Claude"></ul>
+   <p>Motion design com IA</p><ul class="track" id="t1" aria-label="Motion design com IA"></ul>
+  </div>
+ </nav>
+</main>
+
+<script>
+// Conteúdo: uma entrada por novidade. bg/ink = cor do palco e do texto; stage = cor da base; a, b = cores de apoio.
+const NEWS=[
+ {k:'puzzle',clip:'Opus 5.6',title:'Opus 5.6 e Sonnet 5.6',when:'21 de dezembro',who:'Sonnet 5.6 é o padrão no plano Free',
+  body:'Os modelos novos enxergam melhor e entendem espaço. No teste do quebra-cabeça, o Opus 5.6 terminou as cinco tentativas; o Opus 5.5 não terminou nenhuma.',
+  url:'https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6',src:'anthropic.com',bg:'#ff6f4d',ink:'#240b05',stage:'#f2532e',a:'#ffd23f',b:'#2743e6'},
+ {k:'printer',clip:'3D Builds',title:'Claude 3D Builds',when:'21 de dezembro',who:'Beta nos planos Pro, Max e Ultra',
+  body:'Descreva um objeto, ou mande foto, esboço ou arquivo CAD. O Claude modela em 3D, simula, dá o passo a passo e exporta em STL, 3MF ou STEP.',
+  url:'https://claude.com/changelog/design-3d-parts-in-claude',src:'claude.com',bg:'#2743e6',ink:'#ffffff',stage:'#3b58f5',a:'#ff6f4d',b:'#ffd23f'},
+ {k:'design',clip:'Design',title:'Claude Design entrou no chat',when:'14 de dezembro',who:'Todos os planos, inclusive o Free',
+  body:'Da ideia ao layout na mesma conversa, com uma tela de edição completa. O site separado, claude.ai/design, foi encerrado no mesmo dia.',
+  url:'https://claude.com/changelog/claude-design-built-into-claude',src:'claude.com',bg:'#ffcb2e',ink:'#241a00',stage:'#f7b500',a:'#e8322c',b:'#2743e6'},
+ {k:'phone',clip:'Widgets',title:'Widgets feitos pelo Claude',when:'14 de dezembro',who:'Beta nos planos Pro, Max e Ultra',
+  body:'Peça no chat e o Claude cria um widget para a tela inicial. Funciona no iOS 26.4 ou mais novo e no Android 12 ou mais novo.',
+  url:'https://claude.com/changelog/home-screen-widgets-from-claude',src:'claude.com',bg:'#ffb0cf',ink:'#33071c',stage:'#ff8dba',a:'#e8322c',b:'#2743e6'},
+ {k:'motion',clip:'Motion',title:'Claude Motion saiu do beta',when:'17 de dezembro',who:'Planos Team e Enterprise',
+  body:'Ele anima seus gráficos, textos, formas e imagens escrevendo código. Depois, você muda qualquer palavra, número ou tempo.',
+  url:'https://claude.com/changelog/claude-motion-is-now-generally-available',src:'claude.com',bg:'#cf2622',ink:'#ffffff',stage:'#e23a34',a:'#ffcb2e',b:'#ffb0cf'},
+ {k:'camera',clip:'Kling 4.5',title:'Kling 4.5 chega ao Runway',when:'15 de dezembro',who:'Versão prévia',
+  body:'Clipes de 3 a 45 segundos com áudio nativo e personagens mais consistentes. Você testa em 480p e depois refina o rascunho para 1080p.',
+  url:'https://runway.com/changelog',src:'runway.com',bg:'#1d1a1c',ink:'#fff3ea',stage:'#322d30',a:'#ff6f4d',b:'#ffcb2e'},
+ {k:'swap',clip:'Runway',title:'Troca de personagem por conversa',when:'15 de dezembro',who:'Planos pagos do Runway',
+  body:'Com o Runway MCP conectado ao Claude, mande um vídeo e uma imagem de referência e peça para trocar quem aparece na cena.',
+  url:'https://runway.com/changelog',src:'runway.com',bg:'#86cdff',ink:'#04203a',stage:'#55b4f7',a:'#ff6f4d',b:'#ffcb2e'},
+ {k:'film',clip:'HyperFrames',title:'HyperFrames: HTML vira vídeo',when:'Projeto ativo no GitHub',who:'Gratuito, licença Apache 2.0',
+  body:'O Claude Code escreve a animação em HTML, CSS e JavaScript, e o HyperFrames, da HeyGen, renderiza em MP4 quadro a quadro.',
+  url:'https://github.com/heygen-com/hyperframes',src:'github.com',bg:'#ff9a2e',ink:'#2a1200',stage:'#f57f00',a:'#2743e6',b:'#fff3ea'}
+];
+{
+ const letters=s=>{let i=0;return s.split(' ').map(w=>`<span class="w">${[...w].map(c=>`<span class="l" style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' ')};
+ document.getElementById('text').innerHTML=NEWS.map((n,i)=>`<article class="${i?'':'on'}"><h2 aria-label="${n.title}"><span aria-hidden="true">${letters(n.title)}</span></h2><p class="body">${n.body}</p><p class="meta"><b>${n.when}</b><span>${n.who}</span><a href="${n.url}" target="_blank" rel="noopener">Fonte: ${n.src}</a></p></article>`).join('');
+ [0,1].forEach(t=>document.getElementById('t'+t).innerHTML=NEWS.slice(t*4,t*4+4).map((n,i)=>`<li><button class="clip" id="c${t*4+i}" aria-label="${n.title}"><i></i><span>${n.clip}</span></button></li>`).join(''));
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="objects.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
